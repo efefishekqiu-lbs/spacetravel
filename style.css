@@ -1,0 +1,240 @@
+* {
+   margin: 0;
+   padding: 0;
+   outline: none;
+   border: none;
+   font-family: "Exo 2";
+   user-select: none !important;
+   box-sizing: border-box;
+ }
+ 
+ body {
+   overflow-y: hidden;
+   width: 100%;
+   /* min-height: 20vh; */
+   background-color: #fff;
+   padding: 0.6vw;
+   padding-top: 0;
+   padding-bottom: 0;
+}
+ 
+ .opacityLow {
+   transition: all ease-in 90ms;
+   cursor: pointer;
+ }
+ 
+ .opacityLow:hover {
+   opacity: 60%;
+ }
+
+ /* Header jag har padding för samma design */
+ header {
+   width: 100%;
+   height: clamp(60px, 10.5vh, 90px);
+   border-bottom: 1px solid #ccc;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 0 clamp(1rem, 2vw, 3rem);
+ }
+ 
+ .header-logo {
+   width: clamp(120px, 11vw, 200px);
+ }
+ 
+ .header-navbarHeader {
+   display: flex;
+   gap: clamp(1rem, 2vw, 3rem);
+   align-items: center;
+ }
+ 
+ /* Jag bruka använda clamp för mer responsivt design */
+ .header-navbarHeader-button {
+   font-size: clamp(0.8rem, 1vw, 1rem);
+ }
+ 
+ .header-navbarHeader-button:hover {
+   color: #13333F !important;
+ }
+ 
+ .center-bg {
+   width: 100%;
+   height: 390px;
+ }
+ 
+ .firstText-label {
+   position: absolute;
+   top: 68vh;
+   left: 1.5vw;
+   font-size: clamp(16px, 2vw, 22px);
+   font-weight: 600;
+   color: #000;
+ }
+ 
+ .firstText-text {
+   position: absolute;
+   top: 72.5vh;
+   left: 1.5vw;
+   font-size: clamp(14px, 1.5vw, 16px);
+   font-weight: 500;
+   color: #000;
+   max-width: 90%;
+ }
+ 
+ .secondText-label {
+   position: absolute;
+   top: 130vh;
+   left: 2vw;
+   font-size: clamp(16px, 2vw, 20px);
+   font-weight: 600;
+   color: #fff;
+ }
+ 
+ /* Här hade jag en wrapper för destionationer. Jag använda display flex och space-between för att justera dem med samma mellanrum */
+ .destionations-wrapper {
+   position: absolute;
+   top: 81vh;
+   left: 50%;
+   transform: translateX(-50%);
+   width: 96%;
+   display: flex;
+   justify-content: space-between;
+   gap: clamp(0.5rem, 1vw, 1.5rem);
+   flex-wrap: wrap;
+   z-index: 9999;
+ }
+ 
+ .destionations-wrapper-destionation {
+   height: clamp(90px, 18vh, 160px);
+   aspect-ratio: 1 / 1;
+   cursor: pointer;
+   transition: all ease-in 100ms;
+   border-radius: 5px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+ }
+ 
+ .destionations-wrapper-destionation:hover {
+   transform: scale(1.05);
+   background-color: #126a709a;
+   border: 1px solid #126970;
+ }
+ 
+ .destionations-wrapper-destionation > img {
+   width: clamp(40px, 5.8vw, 80px);
+   aspect-ratio: 1 / 1;
+ }
+ 
+ .destionations-wrapper-destionation > span {
+   margin-top: 0.5rem;
+   font-size: clamp(12px, 1.2vw, 14px);
+   font-weight: 500;
+   color: #000;
+ }
+ 
+ /* Här använde jag media query för att justera min sida beroende på skärm storlek */
+ @media (max-width: 768px) {
+   header {
+     flex-direction: column;
+     height: auto;
+     padding: 1rem;
+     gap: 1rem;
+   }
+ 
+   .header-navbarHeader {
+     flex-wrap: wrap;
+     justify-content: center;
+   }
+
+   .center-bg {
+      height: 300px;
+    }
+ 
+   .firstText-label,
+   .firstText-text,
+   .secondText-label {
+     position: static;
+     margin: 1rem;
+   }
+ 
+   .destionations-wrapper {
+     position: static;
+     transform: none;
+     margin: 2rem auto;
+     justify-content: center;
+   }
+ }
+
+/* .globeBg {
+   position: absolute;
+   top: 152vh;
+   left: 0;
+   width: 100%;
+   height: 101vh;
+   background-color: #040404;
+}
+
+#globeViz {
+   position: relative;
+   top: -1vh;
+   left: 34.5% !important;
+   transform: translate(-50%) !important;
+   width: 70% !important;
+   background-color: rebeccapurple !important;
+   background-color: transparent !important;
+   z-index: 5;
+}
+
+.canvas {
+   position: absolute;
+   top: 160vh;
+   left: 0;
+   width: 100%;
+   height: 120vh;
+   z-index: 2;
+}
+
+.globeOverride-top {
+   position: absolute;
+   top: 137vh;
+   left: 0;
+   width: 100%;
+   height: 32vh;
+   z-index: 999;
+}
+
+.globeOverride-bottom {
+   position: absolute;
+   top: 234vh;
+   left: 0;
+   width: 100%;
+   height: 32vh;
+   z-index: 999;
+}
+
+.globeOverride-left {
+   position: absolute;
+   top: 137vh;
+   left: 0;
+   width: 34%;
+   height: 120vh;
+   z-index: 999;
+}
+
+.globeOverride-right {
+   position: absolute;
+   top: 137vh;
+   right: 0;
+   width: 34%;
+   height: 120vh;
+   z-index: 999;
+}
+
+.center-thirdPic {
+   position: relative;
+   top: -1vh;
+   width: 100%;
+   filter: grayscale(100%) brightness(80%);
+} */
